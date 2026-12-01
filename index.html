@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TL Support Adventskalender 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF2EF; --ink:#1E4D3F; --muted:#4F6E63;
+  --tag:#D8B58C; --tag-edge:#B8926A; --tag-ink:#3B2A1A;
+  --open:#FFFFFF; --berry:#B8323F; --gold:#E2B04A; --locked:#C9D3CE;
+  --sheet:#FFFFFF; --shade:rgba(20,40,32,.55);
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#10241E; --ink:#E8F0EC; --muted:#A7BDB4;
+    --tag:#6B5238; --tag-edge:#8A6C4C; --tag-ink:#F6E7D3;
+    --open:#1C3A31; --berry:#E06571; --gold:#E9C063; --locked:#24403A;
+    --sheet:#183129; --shade:rgba(0,0,0,.65);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10241E; --ink:#E8F0EC; --muted:#A7BDB4;
+  --tag:#6B5238; --tag-edge:#8A6C4C; --tag-ink:#F6E7D3;
+  --open:#1C3A31; --berry:#E06571; --gold:#E9C063; --locked:#24403A;
+  --sheet:#183129; --shade:rgba(0,0,0,.65);
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:2.5rem 1.25rem 3rem}
+header{margin-bottom:2rem}
+h1{font-family:"Fredoka","Nunito",system-ui,sans-serif;font-weight:700;font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.02;margin:0 0 .75rem;letter-spacing:-.01em}
+.intro{max-width:60ch;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem}
+@media (max-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:420px){.grid{grid-template-columns:repeat(3,1fr)}}
+.door{
+  position:relative;aspect-ratio:1/1.15;border:0;cursor:pointer;
+  background:var(--tag);color:var(--tag-ink);
+  border-radius:10px 10px 10px 10px;
+  box-shadow:inset 0 0 0 2px var(--tag-edge);
+  font-family:"Fredoka","Nunito",sans-serif;font-weight:700;font-size:clamp(1.6rem,5vw,2.4rem);
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .15s ease;
+}
+.door::before{ /* Anhänger-Loch */
+  content:"";position:absolute;top:9px;left:50%;width:10px;height:10px;margin-left:-5px;
+  border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--tag-edge);
+}
+.door:hover:not(.locked){transform:rotate(-2deg)}
+.door:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.door.big{grid-column:span 2;aspect-ratio:auto}
+.door.today{box-shadow:inset 0 0 0 3px var(--berry)}
+.door.today::after{content:"heute";position:absolute;bottom:8px;font-family:"Nunito",sans-serif;font-size:.75rem;font-weight:800;color:var(--berry)}
+.door.opened{background:var(--open);color:var(--ink);box-shadow:inset 0 0 0 2px var(--locked)}
+.door.opened .num{font-size:.9rem;position:absolute;bottom:8px;color:var(--muted);font-family:"Nunito",sans-serif}
+.door.opened .emo{font-size:clamp(1.8rem,5vw,2.4rem)}
+.door.locked{background:var(--locked);color:var(--muted);box-shadow:none;cursor:not-allowed;opacity:.8}
+.note{margin-top:1.75rem;font-size:.9rem;color:var(--muted)}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(520px,92vw);width:100%;background:var(--sheet);color:var(--ink)}
+dialog::backdrop{background:var(--shade)}
+.sheet{padding:1.75rem 1.5rem 1.5rem}
+.sheet .big-emo{font-size:3rem;line-height:1}
+.sheet h2{font-family:"Fredoka","Nunito",sans-serif;font-weight:700;font-size:1.6rem;margin:.5rem 0 1rem}
+.sheet h3{font-size:1rem;margin:0 0 .3rem;font-weight:800}
+.fact{margin:0 0 1.25rem}
+.challenge{background:color-mix(in srgb,var(--gold) 18%,transparent);border-left:4px solid var(--gold);padding:.9rem 1rem;border-radius:6px;margin-bottom:1.25rem}
+.challenge p{margin:0}
+.close{font:inherit;font-weight:800;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:.6rem 1.3rem;cursor:pointer}
+.close:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.door{transition:none}.door:hover:not(.locked){transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Der tierische Support-Adventskalender</h1>
+    <p class="intro">Jeden Tag ein Türchen mit einem Tier-Fun-Fact. An Arbeitstagen gibt es dazu eine kleine Team-Challenge – mitmachen könnt ihr im Slack.</p>
+  </header>
+  <main class="grid" id="grid" aria-label="Türchen 1 bis 24"></main>
+  <p class="note">Türchen öffnen sich ab ihrem Tag. Welche du schon geöffnet hast, merkt sich dein Browser.</p>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="sheet">
+    <div class="big-emo" id="dlgEmo"></div>
+    <h2 id="dlgTitle"></h2>
+    <h3>Wusstest du?</h3>
+    <p class="fact" id="dlgFact"></p>
+    <div class="challenge" id="dlgCh"><h3>Challenge für heute</h3><p id="dlgChText"></p></div>
+    <button class="close" id="dlgClose">Schließen</button>
+  </div>
+</dialog>
+
+<script>
+const DAYS = {
+ 1:{e:"🐱",f:"Katzen schnurren in einem Frequenzbereich von etwa 25 bis 150 Hertz – also ziemlich tief.",c:"Poste ein Foto von deinem Haustier (oder deinem Lieblingstier) im Slack."},
+ 2:{e:"🐶",f:"Hunde haben rund 300 Millionen Riechzellen in der Nase, wir Menschen nur etwa 5 bis 6 Millionen.",c:"Zeig uns den Blick von deinem Homeoffice-Platz – Foto in den Slack!"},
+ 3:{e:"🐾",f:"Jede Hundenase hat ein einzigartiges Muster – ähnlich wie bei uns der Fingerabdruck.",c:"Sag einer Kollegin im Slack Danke – wofür bist du diese Woche dankbar?"},
+ 4:{e:"🍬",f:"Katzen können Süßes nicht schmecken. Ihnen fehlt ein funktionierender Süß-Rezeptor.",c:"Teile die lustigste Kundenanfrage der Woche – natürlich anonymisiert."},
+ 5:{e:"🐕",f:"Hunde schwitzen fast nur über die Pfoten. Abkühlen klappt bei ihnen vor allem durchs Hecheln."},
+ 6:{e:"🎅",f:"Katzen verbringen einen großen Teil ihrer wachen Zeit mit Fellpflege – Schätzungen liegen bei 30 bis 50 Prozent."},
+ 7:{e:"🐰",f:"Die Zähne von Kaninchen wachsen ein Leben lang nach. Deshalb brauchen sie viel Heu zum Abnutzen.",c:"Beschreib dein Wochenende in genau drei Emojis im Slack."},
+ 8:{e:"👂",f:"Hunde hören Töne bis etwa 45.000 Hertz. Bei uns Menschen ist um die 20.000 Hertz Schluss.",c:"Welches Produkt aus unserem Sortiment empfiehlst du am liebsten – und warum?"},
+ 9:{e:"🎄",f:"Katzen haben in jedem Ohr rund 30 Muskeln und können ihre Ohren unabhängig voneinander drehen.",c:"Zeig deine Weihnachtsdeko am Arbeitsplatz – ein Foto reicht."},
+ 10:{e:"🎶",f:"Der Basenji bellt kaum. Stattdessen macht er Laute, die eher an Jodeln erinnern.",c:"Teile einen Support-Tipp, der dir regelmäßig Zeit spart."},
+ 11:{e:"📸",f:"Goldfische haben kein 3-Sekunden-Gedächtnis. Studien zeigen: Sie können sich Dinge monatelang merken.",c:"Erzähl uns von deinem ersten Haustier – mit Foto, wenn du eins findest."},
+ 12:{e:"🦜",f:"Wellensittich Puck hielt einen Guinness-Rekord: Er kannte über 1.700 Wörter."},
+ 13:{e:"⭐",f:"Katzen landen meist auf den Pfoten – dank eines angeborenen Stellreflexes, mit dem sie sich im Fall drehen."},
+ 14:{e:"🧸",f:"Border Collie Chaser lernte die Namen von über 1.000 Spielzeugen und konnte sie zuordnen.",c:"Welches Tier wärst du – und warum? Antwort in den Slack!"},
+ 15:{e:"🍿",f:"Meerschweinchen „popcornen“: Wenn sie sich freuen, hüpfen sie plötzlich in die Luft.",c:"Was ist dein liebster Snack im Homeoffice? Bonuspunkte für ein Foto."},
+ 16:{e:"🐣",f:"Welpen kommen blind und taub zur Welt. Ihre Augen öffnen sich erst nach etwa zwei Wochen.",c:"Teile das schönste Kompliment, das du dieses Jahr von Kund:innen bekommen hast."},
+ 17:{e:"🧶",f:"Erwachsene Katzen miauen fast nur, um mit Menschen zu kommunizieren – untereinander kaum.",c:"Weihnachtspulli oder Mütze an: Screenshot oder Selfie in den Slack."},
+ 18:{e:"🍫",f:"Schokolade ist für Hunde und Katzen giftig. Schuld ist der Stoff Theobromin – also Plätzchen gut verstauen!",c:"Teile dein liebstes Weihnachtslied (nur den Titel)."},
+ 19:{e:"🎂",f:"Die Regel „1 Hundejahr = 7 Menschenjahre“ ist ein Mythos. Ein einjähriger Hund entspricht eher einem Menschen von etwa 15 Jahren."},
+ 20:{e:"😽",f:"Wenn deine Katze dir Köpfchen gibt, markiert sie dich mit Duftdrüsen an ihren Wangen. Du gehörst dazu!"},
+ 21:{e:"🎨",f:"Dalmatiner kommen fast komplett weiß zur Welt. Die Flecken erscheinen erst in den ersten Lebenswochen.",c:"2-Minuten-Challenge: Mal ein Weihnachtstier (Paint, Papier, egal) und poste es."},
+ 22:{e:"💤",f:"Katzen schlafen im Schnitt 12 bis 16 Stunden am Tag.",c:"Was war dein Support-Highlight 2026?"},
+ 23:{e:"🦌",f:"Die Augen von Rentieren in der Arktis wechseln im Winter die Farbe – von goldgelb zu blau. So sehen sie in der Dunkelheit besser.",c:"Ein Wunsch fürs Team 2027 – was soll nächstes Jahr besser, leichter oder lustiger werden?"},
+ 24:{e:"🎁",f:"Lametta ist für Katzen gefährlich: Verschluckt kann es den Darm verletzen. Also lieber Strohsterne an den Baum.",c:"Frohe Weihnachten! Wer mag, postet ein Foto vom Weihnachtsbaum – mit oder ohne Tier davor."}
+};
+const ORDER=[14,3,21,8,17,1,24,11,6,19,2,13,9,22,5,16,10,4,20,15,7,23,12,18];
+const YEAR=2026, KEY="tl-advent-2026-opened";
+
+function opened(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function markOpened(d){try{const o=opened();if(!o.includes(d)){o.push(d);localStorage.setItem(KEY,JSON.stringify(o))}}catch(e){}}
+function unlockedUntil(){
+  const n=new Date();
+  if(n.getFullYear()>YEAR) return 24;
+  if(n.getFullYear()<YEAR||n.getMonth()<11) return 0;
+  return Math.min(n.getDate(),24);
+}
+function todayNum(){const n=new Date();return (n.getFullYear()===YEAR&&n.getMonth()===11&&n.getDate()<=24)?n.getDate():0}
+
+const grid=document.getElementById("grid");
+function render(){
+  const max=unlockedUntil(), t=todayNum(), o=opened();
+  grid.innerHTML="";
+  ORDER.forEach(d=>{
+    const b=document.createElement("button");
+    b.className="door"+(d===24?" big":"");
+    const isLocked=d>max;
+    if(isLocked){b.classList.add("locked");b.textContent=d;b.setAttribute("aria-label",`Türchen ${d}, öffnet am ${d}. Dezember`);b.setAttribute("aria-disabled","true")}
+    else if(o.includes(d)){b.classList.add("opened");b.innerHTML=`<span class="emo" aria-hidden="true">${DAYS[d].e}</span><span class="num">${d}</span>`;b.setAttribute("aria-label",`Türchen ${d}, bereits geöffnet`)}
+    else{b.textContent=d;b.setAttribute("aria-label",`Türchen ${d} öffnen`)}
+    if(d===t&&!o.includes(d))b.classList.add("today");
+    b.addEventListener("click",()=>{ if(isLocked){b.animate?.([{transform:"translateX(0)"},{transform:"translateX(-4px)"},{transform:"translateX(4px)"},{transform:"translateX(0)"}],{duration:250});return} openDoor(d)});
+    grid.appendChild(b);
+  });
+}
+const dlg=document.getElementById("dlg");
+function openDoor(d){
+  const x=DAYS[d];
+  document.getElementById("dlgEmo").textContent=x.e;
+  document.getElementById("dlgTitle").textContent=`${d}. Dezember`;
+  document.getElementById("dlgFact").textContent=x.f;
+  const ch=document.getElementById("dlgCh");
+  if(x.c){ch.hidden=false;document.getElementById("dlgChText").textContent=x.c}else{ch.hidden=true}
+  markOpened(d);
+  dlg.showModal();
+}
+document.getElementById("dlgClose").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("close",render);
+render();
+</script>
+</body>
+</html>
